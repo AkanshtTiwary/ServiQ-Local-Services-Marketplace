@@ -9,6 +9,9 @@ import { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 
 dotenv.config();
+if (!(process.env.JWT_SECRET_KEY || process.env.ACCESS_TOKEN_JWT_SECRET)?.trim()) {
+    throw new Error("Configure the gateway access token secret before startup");
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;

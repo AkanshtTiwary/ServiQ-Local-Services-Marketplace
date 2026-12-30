@@ -9,7 +9,7 @@ export const redisConnect = async () => {
         password: process.env.REDIS_PASSWORD,
         socket: {
             host: process.env.REDIS_HOST,
-            port: 19787
+            port: Number(process.env.REDIS_PORT || 6379)
         }
     });
 
