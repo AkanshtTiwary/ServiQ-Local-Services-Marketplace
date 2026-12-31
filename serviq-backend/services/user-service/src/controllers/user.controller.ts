@@ -9,7 +9,6 @@ import User from "../models/user.model";
 export const createUserProfile = async (req: Request, res: Response) => {
     try {
         //fetch data from req body
-        console.log(req.body);
         const { authUserId, email, fullName, profileImage, role } = req.body;
 
 

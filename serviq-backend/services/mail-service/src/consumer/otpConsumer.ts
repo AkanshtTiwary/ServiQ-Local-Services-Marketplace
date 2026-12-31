@@ -16,7 +16,6 @@ export const mailOtpConsumer = () => {
             try {
                 const data = JSON.parse(message.content.toString());
 
-                console.log("Received:", message.content.toString());
 
                 await sendMailService(data);
 
