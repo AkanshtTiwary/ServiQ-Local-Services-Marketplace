@@ -9,6 +9,9 @@ import { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 
 dotenv.config();
+if (!(process.env.JWT_SECRET_KEY || process.env.ACCESS_TOKEN_JWT_SECRET)?.trim()) {
+    throw new Error("Configure the gateway access token secret before startup");
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,7 +27,6 @@ app.use(cors({
 
 // Logger
 app.use((req: Request, res: Response, next: NextFunction) => {
-    console.log(`${req.method} ${req.url}`);
     next();
 });
 
@@ -54,7 +56,6 @@ const authProxy = proxy("http://localhost:3001", {
             proxyReqOpts.headers["role"] = user.role;
         }
 
-       console.log("Auth Proxy -> User:", user);
 
         return proxyReqOpts;
     },
@@ -129,7 +130,6 @@ const bookingServiceProxy = proxy(bookingServiceUrl, {
             proxyReqOpts.headers["role"] = user.role;
         }
 
-        console.log("Booking Proxy -> User:", user);
         return proxyReqOpts;
     },
     proxyErrorHandler: (err: any, res: Response, next: NextFunction) => {

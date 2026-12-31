@@ -173,7 +173,6 @@ export const forgotPasswordVerifyOtpController = async(req: Request, res: Respon
         }
         //call service to verify otp
         const verifyOtpResult = await verifyOtpServiceCall({ email, otp });
-        console.log("verifyOtpResult", verifyOtpResult);
 
 
         res.status(200).json({
@@ -230,7 +229,6 @@ export const resetPasswordController = async(req: Request, res: Response) => {
 
 export const updatePasswordController = async(req: Request, res: Response) => {
     try{
-        console.log("User header data: ", req.headers.userid);
 
         const userIdHeader = req.headers.userid;
         if (!userIdHeader || Array.isArray(userIdHeader)) {

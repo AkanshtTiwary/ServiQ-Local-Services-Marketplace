@@ -18,9 +18,9 @@ export const authMiddleware = async (req: Request, res: Response, next: NextFunc
         }
         
         // verify the token using configured secrets
-        const secret = process.env.JWT_SECRET_KEY || process.env.ACCESS_TOKEN_JWT_SECRET || "aryan";
+        const secret = process.env.JWT_SECRET_KEY || process.env.ACCESS_TOKEN_JWT_SECRET;
+        if (!secret?.trim()) throw new AppError("Token verification is not configured", 500);
         const decoded = jwt.verify(token, secret);
-        console.log("Decoded token value: ", decoded);
 
         req.user = decoded; // Attach the decoded token payload to the request object
         next();

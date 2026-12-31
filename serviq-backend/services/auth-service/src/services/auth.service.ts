@@ -59,8 +59,8 @@ export const signUpService = async (data: ISignUpData) => {
         role: "User"
     }
 
-    const accessToken = await jsonwebtoken.sign(payload, process.env.ACCESS_TOKEN_JWT_SECRET ?? "default_secret", { expiresIn: "10min" });
-    const refreshToken = await jsonwebtoken.sign(payload, process.env.REFRESH_TOKEN_JWT_SECRET ?? "default_secret", { expiresIn: "7d" })
+    const accessToken = await jsonwebtoken.sign(payload, process.env.ACCESS_TOKEN_JWT_SECRET!, { expiresIn: "10min" });
+    const refreshToken = await jsonwebtoken.sign(payload, process.env.REFRESH_TOKEN_JWT_SECRET!, { expiresIn: "7d" })
 
 
 
@@ -95,8 +95,8 @@ export const loginService = async (data: { email: string, password: string }) =>
         userId: existingUser._id
     } // Log the secret key for debugging
 
-    const accessToken = await jsonwebtoken.sign(payload, process.env.ACCESS_TOKEN_JWT_SECRET ?? "default_secret", { expiresIn: "10min" });
-    const refreshToken = await jsonwebtoken.sign(payload, process.env.REFRESH_TOKEN_JWT_SECRET ?? "default_secret", { expiresIn: "7d" })
+    const accessToken = await jsonwebtoken.sign(payload, process.env.ACCESS_TOKEN_JWT_SECRET!, { expiresIn: "10min" });
+    const refreshToken = await jsonwebtoken.sign(payload, process.env.REFRESH_TOKEN_JWT_SECRET!, { expiresIn: "7d" })
 
     const userObj: any = existingUser.toObject();
     userObj.accessToken = accessToken;
